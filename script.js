@@ -314,3 +314,13 @@ window.addEventListener("DOMContentLoaded", () => {
     currentUser = JSON.parse(savedUser);
   }
 });
+// ===== AI BUTTON CLICK =====
+function openAILogin() {
+  // Login box dikhao
+  const overlay = document.getElementById("login-overlay");
+  if (overlay) {
+    overlay.classList.remove("hidden");
+  } else {
+    alert("Login box HTML mein add nahi hua hai!");
+  }
+}
