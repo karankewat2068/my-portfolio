@@ -294,3 +294,23 @@ document.addEventListener("mouseleave", () => {
     profileName.style.transform = "perspective(500px) rotateY(0deg) rotateX(0deg)";
   }
 });
+// ===== GOOGLE LOGIN LOGIC =====
+let currentUser = null;
+
+function handleGoogleLogin(response) {
+  const payload = JSON.parse(atob(response.credential.split('.')[1]));
+  currentUser = payload;
+  
+  console.log("User logged in:", currentUser);
+  
+  document.getElementById("login-overlay").classList.add("hidden");
+  
+  alert(`Welcome, ${currentUser.name}! AI Assistant is now unlocked.`);
+}
+
+window.addEventListener("DOMContentLoaded", () => {
+  const savedUser = sessionStorage.getItem("portfolioUser");
+  if (savedUser) {
+    currentUser = JSON.parse(savedUser);
+  }
+});
