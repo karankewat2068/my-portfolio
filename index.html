@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Portfolio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Particle Canvas -->
+  <canvas id="particles"></canvas>
+
+  <!-- Shooting Stars -->
+  <div class="stars-container" id="stars-container"></div>
+
+  <!-- Aurora Layer -->
+  <div class="aurora"></div>
+
+  <!-- Glowing Orbs -->
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="orb orb3"></div>
+  <div class="orb orb4"></div>
+  <div class="orb orb5"></div>
+
+  <!-- Grid Background -->
+  <div class="grid-bg"></div>
+
+  <!-- Entry Screen -->
+  <div id="entry-screen">
+    <h1 id="flying-name"></h1>
+    <button id="enter-btn">Click to Enter</button>
+  </div>
+
+  <!-- Main Content -->
+  <main id="main-content">
+
+    <!-- Spider Web Background -->
+    <div class="spider-bg">
+      <canvas id="spider-canvas"></canvas>
+    </div>
+
+    <!-- Hacker Background -->
+    <div class="hacker-bg">
+      <div class="matrix-rain" id="matrix-rain"></div>
+    </div>
+
+    <!-- ===== PAGE 1: WELCOME ===== -->
+    <section class="welcome-section page active" id="home-page">
+      <div class="profile-photo">
+        <img src="assets/photo.jpg">
+      </div>
+      <div class="profile-intro">
+        <h2 class="profile-name">Karan Nishad</h2>
+        <p class="profile-role">Frontend Developer</p>
+        <p class="profile-location">📍 Kapilvastu, Nepal</p>
+      </div>
+      <h1 class="welcome-title">
+        <span id="typing-text"></span>
+        <span class="cursor"></span>
+      </h1>
+      <p class="welcome-sub">Crafted with code, powered by imagination</p>
+      <div class="divider"></div>
+      <div class="page-nav">
+        <button class="nav-btn" onclick="showPage('skills')">View Skills →</button>
+        <button class="nav-btn" onclick="showPage('contact')">Contact →</button>
+      </div>
+    </section>
+
+    <!-- ===== PAGE 2: SKILLS ===== -->
+    <section class="skills-section page" id="skills-page">
+      <h2 class="section-title">My Skills</h2>
+      <div class="skills-grid">
+        <div class="skill-card">
+          <div class="skill-icon">🌐</div>
+          <h3>HTML</h3>
+          <div class="skill-bar"><div class="skill-fill" style="width: 90%"></div></div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-icon">🎨</div>
+          <h3>CSS</h3>
+          <div class="skill-bar"><div class="skill-fill" style="width: 85%"></div></div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-icon">⚡</div>
+          <h3>JavaScript</h3>
+          <div class="skill-bar"><div class="skill-fill" style="width: 75%"></div></div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-icon">📱</div>
+          <h3>Responsive Design</h3>
+          <div class="skill-bar"><div class="skill-fill" style="width: 80%"></div></div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-icon">🎮</div>
+          <h3>Game Development</h3>
+          <div class="skill-bar"><div class="skill-fill" style="width: 60%"></div></div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-icon">🔧</div>
+          <h3>Problem Solving</h3>
+          <div class="skill-bar"><div class="skill-fill" style="width: 70%"></div></div>
+        </div>
+      </div>
+      <button class="nav-btn" onclick="showPage('home')">← Back to Home</button>
+    </section>
+
+    <!-- ===== PAGE 3: CONTACT ===== -->
+    <section class="contact-section page" id="contact-page">
+      <h2 class="section-title">Get In Touch</h2>
+      <p class="contact-sub">Feel free to reach out — I'm always open to new opportunities!</p>
+      <div class="contact-links">
+        <a href="mailto:karabkewat2068@gmail.com" class="contact-btn email">📧 Email</a>
+        <a href="https://instagram.com/karan_sahani_767" target="_blank" class="contact-btn instagram">📸 Instagram</a>
+        <a href="https://facebook.com/karan.kewat.609771" target="_blank" class="contact-btn facebook">👍 Facebook</a>
+        <a href="https://youtube.com/@karankewat-i3j" target="_blank" class="contact-btn youtube">▶️ YouTube</a>
+      </div>
+      <button class="nav-btn" onclick="showPage('home')">← Back to Home</button>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
