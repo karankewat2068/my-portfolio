@@ -294,33 +294,59 @@ document.addEventListener("mouseleave", () => {
     profileName.style.transform = "perspective(500px) rotateY(0deg) rotateX(0deg)";
   }
 });
-// ===== GOOGLE LOGIN LOGIC =====
-let currentUser = null;
-
-function handleGoogleLogin(response) {
-  const payload = JSON.parse(atob(response.credential.split('.')[1]));
-  currentUser = payload;
-  
-  console.log("User logged in:", currentUser);
-  
-  document.getElementById("login-overlay").classList.add("hidden");
-  
-  alert(`Welcome, ${currentUser.name}! AI Assistant is now unlocked.`);
+ // ===== AI BUTTON CLICK =====
+function openAILogin() {
+  const overlay = document.getElementById("login-overlay");
+  if (overlay) overlay.classList.remove("hidden");
 }
-
-window.addEventListener("DOMContentLoaded", () => {
-  const savedUser = sessionStorage.getItem("portfolioUser");
-  if (savedUser) {
-    currentUser = JSON.parse(savedUser);
-  }
-});
 // ===== AI BUTTON CLICK =====
 function openAILogin() {
-  // Login box dikhao
   const overlay = document.getElementById("login-overlay");
-  if (overlay) {
-    overlay.classList.remove("hidden");
-  } else {
-    alert("Login box HTML mein add nahi hua hai!");
+  if (overlay) overlay.classList.remove("hidden");
+}
+
+// ===== GOOGLE LOGIN LOGIC =====
+var loggedInUser = null;
+const GOOGLE_CLIENT_ID = "96209256031-irokb2j987fi3kkj0gp320qskt6ubp2v.apps.googleusercontent.com";
+
+// Google button render karo
+window.addEventListener("load", () => {
+  if (window.google && google.accounts) {
+    google.accounts.id.initialize({
+      client_id: GOOGLE_CLIENT_ID,
+      callback: handleGoogleLogin,
+      auto_select: true,
+      cancel_on_tap_outside: false
+    });
+
+    const container = document.getElementById("google-btn-container");
+    if (container) {
+      google.accounts.id.renderButton(container, {
+        theme: "filled_black",
+        size: "large",
+        text: "signin_with",
+        shape: "pill",
+        width: 280
+      });
+    }
   }
+});
+
+// Login success
+function handleGoogleLogin(response) {
+  try {
+    const payload = JSON.parse(atob(response.credential.split('.')[1]));
+    loggedInUser = payload;
+    console.log("User logged in:", loggedInUser);
+    closeLogin();
+    alert("Welcome, " + loggedInUser.name + "! AI Assistant is now unlocked.");
+  } catch (error) {
+    console.error("Login decode error:", error);
+  }
+}
+
+// Close login modal
+function closeLogin() {
+  const overlay = document.getElementById("login-overlay");
+  if (overlay) overlay.classList.add("hidden");
 }

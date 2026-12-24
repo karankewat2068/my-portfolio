@@ -7,6 +7,8 @@
   <link rel="stylesheet" href="style.css">
     <!-- Google Identity Services -->
   <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <!-- Google Identity Services -->
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
 <body>
 
@@ -66,10 +68,10 @@
       <div class="divider"></div>
       <div class="page-nav">
         <button class="nav-btn" onclick="showPage('skills')">View Skills →</button>
-        <button class="nav-btn" onclick="openAILogin()">Chat With AI→</button>
+        <button class="nav-btn" onclick="openAILogin()">Ask AI 🤖</button>
         <button class="nav-btn" onclick="showPage('contact')">Contact →</button>
-      
       </div>
+      
     </section>
 
     <!-- ===== PAGE 2: SKILLS ===== -->
@@ -125,6 +127,26 @@
 
   </main>
   <!-- Login Modal -->
+  <div id="login-overlay" class="login-overlay hidden">
+    <div class="login-box">
+      <h2>Login Required</h2>
+      <p>Please sign in with Google to access the AI Assistant</p>
+      <div id="g_id_onload"
+           data-client_id="96209256031-irokb2j987fi3kkj0gp320qskt6ubp2v.apps.googleusercontent.com"
+           data-callback="handleGoogleLogin"
+           data-auto_prompt="false">
+      </div>
+      <div class="g_id_signin"
+           data-type="standard"
+           data-size="large"
+           data-theme="outline"
+           data-text="sign_in_with"
+           data-shape="rectangular"
+           data-logo_alignment="left">
+      </div>
+    </div>
+  </div>
+    <!-- Login Modal -->
   <div id="login-overlay" class="login-overlay hidden">
     <div class="login-box">
       <h2>Login Required</h2>

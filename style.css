@@ -959,3 +959,49 @@ body::after {
   display: flex;
   justify-content: center;
 }
+/* ===== LOGIN OVERLAY ===== */
+.login-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(10px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+.login-overlay.hidden {
+  display: none;
+}
+
+.login-box {
+  background: rgba(0, 20, 5, 0.9);
+  border: 2px solid rgba(0, 255, 65, 0.5);
+  border-radius: 20px;
+  padding: 40px;
+  text-align: center;
+  box-shadow: 0 0 40px rgba(0, 255, 65, 0.3);
+  max-width: 400px;
+  width: 90%;
+}
+
+.login-box h2 {
+  color: #00ff41;
+  margin-bottom: 10px;
+  text-shadow: 0 0 15px rgba(0, 255, 65, 0.6);
+}
+
+.login-box p {
+  color: rgba(255, 255, 255, 0.7);
+  margin-bottom: 25px;
+  font-size: 0.95rem;
+}
+
+.login-box > div {
+  display: flex;
+  justify-content: center;
+}
