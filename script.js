@@ -35,13 +35,7 @@ class Particle {
     this.speedX = Math.random() * 1.6 - 0.8;
     this.speedY = Math.random() * 1.6 - 0.8;
     this.color = [
-      "#ff00cc",
-      "#00ffff",
-      "#ffcc00",
-      "#ff0066",
-      "#ffffff",
-      "#8a2be2",
-      "#00ff88"
+      "#ff00cc", "#00ffff", "#ffcc00", "#ff0066", "#ffffff", "#8a2be2", "#00ff88"
     ][Math.floor(Math.random() * 7)];
     this.opacity = Math.random() * 0.7 + 0.2;
   }
@@ -118,10 +112,8 @@ function createShootingStar() {
   star.style.left = Math.random() * 100 + "%";
   star.style.top = Math.random() * 50 + "%";
   starsContainer.appendChild(star);
-
   setTimeout(() => star.remove(), 2000);
 }
-
 setInterval(createShootingStar, 2000);
 
 // ===== CURSOR GLOW =====
@@ -265,14 +257,13 @@ function showPage(pageName) {
   document.querySelectorAll(".page").forEach((page) => {
     page.classList.remove("active");
   });
-
   const target = document.getElementById(pageName + "-page");
   if (target) {
     target.classList.add("active");
   }
-
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
+
 // ===== 3D TILT ON PROFILE NAME =====
 const profileName = document.querySelector(".profile-name");
 
@@ -288,31 +279,36 @@ document.addEventListener("mousemove", (e) => {
   profileName.style.transform = `perspective(500px) rotateY(${rotateY}deg) rotateX(${rotateX}deg)`;
 });
 
-// Mouse out — reset
 document.addEventListener("mouseleave", () => {
   if (profileName) {
     profileName.style.transform = "perspective(500px) rotateY(0deg) rotateX(0deg)";
   }
 });
- // ===== AI BUTTON CLICK =====
-function openAILogin() {
-  const overlay = document.getElementById("login-overlay");
-  if (overlay) overlay.classList.remove("hidden");
-}
-// ===== AI BUTTON CLICK =====
-function openAILogin() {
-  const overlay = document.getElementById("login-overlay");
-  if (overlay) overlay.classList.remove("hidden");
-}
 
 // ===== GOOGLE LOGIN LOGIC =====
 var loggedInUser = null;
 const GOOGLE_CLIENT_ID = "96209256031-irokb2j987fi3kkj0gp320qskt6ubp2v.apps.googleusercontent.com";
 
-// Google button render karo
+function openAIPage() {
+  document
+    .getElementById("ai-modal")
+    .classList.remove("hidden");
+}
+
+function closeAIChat() {
+  document
+    .getElementById("ai-modal")
+    .classList.add("hidden");
+}
+
+function closeLogin() {
+  const overlay = document.getElementById("login-overlay");
+  if (overlay) overlay.classList.add("hidden");
+}
+
 window.addEventListener("load", () => {
   if (window.google && google.accounts) {
-    google.accounts.id.initialize({
+    google.accounts.id.initialize({ // <-- Sahi spelling
       client_id: GOOGLE_CLIENT_ID,
       callback: handleGoogleLogin,
       auto_select: true,
@@ -332,7 +328,6 @@ window.addEventListener("load", () => {
   }
 });
 
-// Login success
 function handleGoogleLogin(response) {
   try {
     const payload = JSON.parse(atob(response.credential.split('.')[1]));
@@ -340,13 +335,98 @@ function handleGoogleLogin(response) {
     console.log("User logged in:", loggedInUser);
     closeLogin();
     alert("Welcome, " + loggedInUser.name + "! AI Assistant is now unlocked.");
+    showPage('ai'); // <-- AI page par jao
   } catch (error) {
     console.error("Login decode error:", error);
   }
 }
 
-// Close login modal
-function closeLogin() {
-  const overlay = document.getElementById("login-overlay");
-  if (overlay) overlay.classList.add("hidden");
+// ===== GEMINI AI CHAT LOGIC =====
+const GEMINI_API_KEY = "AQ.Ab8RN6Jdq6vDe0OmewloSy-agU93VePujv7GlW4TSSXg_NaW2w";
+
+async function sendAIMessage() {
+  if (!loggedInUser) {
+  document
+    .getElementById("login-overlay")
+    .classList.remove("hidden");
+  return;
 }
+  const input = document.getElementById("ai-chat-input");
+  const message = input.value.trim();
+  if (!message) return;
+
+  addMessage("user", message);
+  input.value = "";
+
+  const typingDiv = document.createElement("div");
+  typingDiv.className = "ai-message bot";
+  typingDiv.id = "typing-indicator";
+  typingDiv.innerHTML = '<div class="typing-indicator"><span></span><span></span><span></span></div>';
+  document.getElementById("ai-chat-messages").appendChild(typingDiv);
+  scrollToBottom();
+
+  document.getElementById("ai-send-btn").disabled = true;
+
+  try {
+    const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${GEMINI_API_KEY}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        contents: [{
+          parts: [{
+           text:
+  "You are ZENIX AI, assistant for Karan Kewat. " +
+  "If anyone asks 'who made you' or 'tumhe kisne banaya', " +
+  "answer: 'Mujhe Miss Naincy ne banaya hai.' " +
+  "Karan is a frontend developer from Kapilvastu, Nepal. " +
+  "Skills: HTML, CSS, JavaScript, Responsive Design, " +
+  "Game Development, Problem Solving. " +
+  "Answer friendly, detailed and helpful. User asks: " +
+  message
+          }]
+        }]
+      })
+    });
+
+    const data = await response.json();
+    const typing = document.getElementById("typing-indicator");
+    if (typing) typing.remove();
+
+    if (data.candidates && data.candidates[0]) {
+      const aiText = data.candidates[0].content.parts[0].text;
+      addMessage("bot", aiText);
+    } else {
+      addMessage("bot", "Sorry, I couldn't process that. Please try again.");
+    }
+  } catch (error) {
+    console.error("AI Error:", error);
+    const typing = document.getElementById("typing-indicator");
+    if (typing) typing.remove();
+    addMessage("bot", "Network error! Please check your internet connection.");
+  }
+
+  document.getElementById("ai-send-btn").disabled = false;
+}
+
+function addMessage(sender, text) {
+  const messagesDiv = document.getElementById("ai-chat-messages");
+  const msgDiv = document.createElement("div");
+  msgDiv.className = `ai-message ${sender}`;
+  msgDiv.innerHTML = `<p>${text}</p>`;
+  messagesDiv.appendChild(msgDiv);
+  scrollToBottom();
+}
+
+function scrollToBottom() {
+  const messagesDiv = document.getElementById("ai-chat-messages");
+  messagesDiv.scrollTop = messagesDiv.scrollHeight;
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  const input = document.getElementById("ai-chat-input");
+  if (input) {
+    input.addEventListener("keypress", (e) => {
+      if (e.key === "Enter") sendAIMessage();
+    });
+  }
+});
